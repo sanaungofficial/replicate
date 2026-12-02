@@ -8,7 +8,7 @@ Install the skill once. From the root of the project you want to work in, run:
 
 ```sh
 replicate_release="$(mktemp -d)"
-git clone --depth 1 --branch v0.1.0 https://github.com/sanaungofficial/replicate.git "$replicate_release"
+git clone --depth 1 --branch v0.1.1 https://github.com/sanaungofficial/replicate.git "$replicate_release"
 mkdir -p .agents/skills
 cp -R -n "$replicate_release/skills/replicate" .agents/skills/
 ```
@@ -21,9 +21,10 @@ On ScrollGem, choose **Replicate this flow** and copy its prompt. Connect **Scro
 
 ```sh
 codex mcp add scrollgem --url https://scrollgem.com/mcp
+codex mcp login scrollgem
 ```
 
-For account-connected tools, follow [ScrollGem MCP setup](https://scrollgem.com/member/explore/mcp). The Cal.com booking sample supports read-only pack retrieval without login. REA is optional when a pack provides a replay.
+For other MCP clients, follow [ScrollGem MCP setup](https://scrollgem.com/member/explore/mcp). The Cal.com booking sample is also available on the read-only endpoint at `https://scrollgem.com/mcp/public`. REA is optional when a pack provides a replay.
 
 ## Try the skill
 
