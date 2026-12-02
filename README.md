@@ -1,0 +1,30 @@
+# Replicate
+
+Use a ScrollGem evidence pack to build a documented flow in your own repository. Each pack pairs observed states with screenshots, Help and developer references, and runnable acceptance cases.
+
+## Install in Codex
+
+Install the skill once. From the root of the project you want to work in, run:
+
+```sh
+replicate_release="$(mktemp -d)"
+git clone --depth 1 --branch v0.1.0 https://github.com/sanaungofficial/replicate.git "$replicate_release"
+mkdir -p .agents/skills
+cp -R -n "$replicate_release/skills/replicate" .agents/skills/
+```
+
+Start Codex from that project and invoke `$replicate`. If Codex is already open and the skill does not appear, restart it.
+
+## Load a flow
+
+On ScrollGem, choose **Replicate this flow** and copy its prompt. Connect **ScrollGem MCP** in your coding tool to fetch the selected version. For a tool without MCP, download and extract the evidence pack in your workspace and point the agent at its `manifest.json`.
+
+```sh
+codex mcp add scrollgem --url https://scrollgem.com/mcp
+```
+
+For account-connected tools, follow [ScrollGem MCP setup](https://scrollgem.com/member/explore/mcp). The Cal.com booking sample supports read-only pack retrieval without login. REA is optional when a pack provides a replay.
+
+## Try the skill
+
+Open the [Cal.com booking lifecycle](https://scrollgem.com/member/explore/replicate/cal-com-booking) and copy the build prompt. You can also use the [synthetic example](examples/fixture.md) to review the workflow offline.
